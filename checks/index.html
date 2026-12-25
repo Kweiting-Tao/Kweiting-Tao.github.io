@@ -1,27 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Two ways a value can be missing · Adam Lund Hedegaard</title><link rel="canonical" href="https://kweiting-tao.github.io/checks/"><meta name="description" content="A small example from my Python package. Inspect the tests and the CI run that checked the code in Docker."><meta property="og:title" content="Two ways a value can be missing · Adam Lund Hedegaard"><meta property="og:description" content="A small example from my Python package. Inspect the tests and the CI run that checked the code in Docker."><meta property="og:url" content="https://kweiting-tao.github.io/checks/">
-<style>
-*{box-sizing:border-box}html{background:#fcfbf7;color:#182a2c;--teal:#165849;--gray:#536564;--line:#cbd5cf;--rust:#9c401e;font:17px/1.6 system-ui,-apple-system,sans-serif}
-body{width:min(90%,880px);margin:auto}a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--rust)}header,footer,.links,nav{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-weight:550;font-size:.88rem}header,footer{justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0}header a{text-decoration:none}.identity{font:1.2rem Georgia,serif;color:#172e2d}
-footer{border:0;border-top:1px solid var(--line);margin-top:50px;color:var(--gray);font-size:.84rem}main{padding-top:clamp(35px,6.6vw,65px)}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(2.4rem,5.7vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}h1{max-width:22ch}h2{font-size:clamp(1.6rem,3vw,2rem);line-height:1.2}h3{font-size:1.5rem;line-height:1.25}p{max-width:66ch;margin-top:1em}.lede{font-size:1.16rem;line-height:1.5;max-width:63ch;color:#37534e}.k,dt,th,.cap{font:600 .74rem/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--rust);margin-bottom:14px}.links{margin:20px 0}.links a{display:inline-block}article,section{margin-top:36px;border-top:1px solid var(--line);padding-top:24px;scroll-margin:20px}.box{background:#e8f0ea;padding:clamp(18px,4vw,32px);border:0;margin:30px 0}.box p{margin-top:.7rem}.box a{font-weight:550}table{border-collapse:collapse;width:100%;margin:16px 0 0}td,th{text-align:left;padding:13px 10px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{padding-right:0}td{font-size:.96rem}td:first-child{width:26%}code{font: .91em ui-monospace,Menlo,monospace}small{display:block;color:var(--gray);margin-top:15px;font-size:.85rem;line-height:1.55}.visual{border-top:0;background:#163c39;color:white;padding:clamp(18px,4vw,32px);margin:32px 0}.visual .cap,.visual b{color:#ffdc95}.visual small{color:#d7e5df}.bar{position:relative;background:linear-gradient(transparent 46%,#829e97 46% 52%,transparent 52%);height:18px;margin:6px 0 18px}.bar:before{content:'';position:absolute;left:50%;height:100%;border-left:1px dashed #d1e5e0}.bar span{display:block;position:absolute;top:4px;height:10px;border-radius:20px;background:#ffdc95;min-width:9px;transform:translateX(-50%)}.result{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.result b{white-space:nowrap;font:normal 1.4rem Georgia,serif}.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.split section{padding:20px 0}.split p{font-size:.94rem}.split a{color:inherit}.split h2{font-size:1.68rem}.byline{font-size:.86rem;color:var(--gray)}:target{border-top:2px solid var(--teal)}.quote{font:1.45rem/1.4 Georgia,serif;color:var(--teal)}nav a[aria-current]{text-decoration:underline}
-@media(max-width:650px){html{font-size:16px}.split{display:block}header,footer{padding:16px 0}nav{width:100%;justify-content:space-between;gap:7px}.result b{font-size:1.15rem}td,th{font-size:.83rem}td:first-child{width:30%}td{overflow-wrap:anywhere}h1{font-size:2.55rem}}
-@media print{body{width:100%}html{font-size:12px}nav{display:none}.visual{print-color-adjust:exact;-webkit-print-color-adjust:exact}section,article,.visual{break-inside:avoid}main{padding-top:20px}}
-</style></head>
-<body><header><a class="identity" href="/">Adam Lund Hedegaard</a><nav aria-label="Work"><a href="/ai/" >AI &amp; ML</a><a href="/business/" >Business analytics</a><a href="/research/" >Research</a></nav></header>
-<main><div class="k">Adam Lund Hedegaard &nbsp; / &nbsp; Python &amp; software testing</div><h1>Two ways a value can be missing</h1>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Testing for missing values · Adam Lund Hedegaard</title>
+<link rel="canonical" href="https://kweiting-tao.github.io/checks/">
+<meta name="description" content="Two Python tests and the GitHub Actions run for my KU course project.">
+<meta property="og:title" content="Testing for missing values · Adam Lund Hedegaard">
+<meta property="og:description" content="Two Python tests and the GitHub Actions run for my KU course project.">
+<meta property="og:url" content="https://kweiting-tao.github.io/checks/">
 
-<p class="lede">In my university project, a missing value could reach the Python code as <code>None</code> or as an empty string. I wanted the next step to see the same thing in both cases.</p>
-<div class="box"><div class="cap">From my test suite · commit 050c7fc</div>
-<table><thead><tr><th>Input</th><th>Expected result</th><th>Test</th></tr></thead>
+<style>
+html{font:18px/1.4 "Times New Roman",Times,serif;background:white;color:#101010}
+body{width:min(94%,900px);margin:18px 0 30px clamp(14px,4vw,60px)}
+a{color:#0000b5;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+a:visited{color:#551a8b}a:hover{color:#a40000}a:focus-visible{outline:2px solid;outline-offset:3px}
+header,footer,.links,nav{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #838383;padding:3px 0 10px}
+header{justify-content:space-between}
+footer{border:0;border-top:1px solid #838383;margin-top:24px;padding-top:12px;font-size:.95rem}
+footer span{margin-right:auto}.brand{font-size:1.28rem;font-weight:bold}
+h1.brand{font-size:1.85rem}h1.brand a{color:#111;text-decoration:none}
+[aria-current=page]{font-weight:bold}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+main{padding-top:18px}
+h1,h2,h3{font-size:1.7rem;line-height:1.14}h2{font-size:1.28rem}h3{font-size:1.12rem}
+p{margin-top:10px;max-width:79ch}
+.meta,figcaption,.note,caption{font-size:.92rem;line-height:1.36;color:#323232}
+.meta{margin:0 0 5px;font-style:italic}
+.lead{margin-top:9px}.home .lead{margin-top:0}
+.links{margin-top:12px}
+figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:8px}
+figure a:focus-visible{display:block}
+.spread{display:grid;grid-template-columns:45fr 55fr;align-items:start;gap:28px}
+.spread figure{align-self:center}
+.break,.chapter{border-top:1px solid #aaa;margin-top:20px;padding-top:17px}
+.works{margin:12px 0 0;padding:0 0 0 23px}
+.works li{margin:0 0 8px;padding:0 0 0 2px}
+.essay{max-width:760px}
+.essay section{margin-top:22px}
+section[id]{scroll-margin-top:14px}
+.smallprint{border-top:1px solid #aaa;margin-top:20px;padding-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 0;line-height:1.34}
+th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #ccc}
+th:last-child,td:last-child{padding-right:0}thead th{border-color:#777}
+tbody th{font-weight:normal}caption{text-align:left}
+.score td{text-align:right;white-space:nowrap}.score thead th:last-child{text-align:right}
+.brief th:first-child{width:30%}
+code{font:.86em/1.4 Menlo,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:740px){body{width:auto;margin:12px 16px 25px}.spread{grid-template-columns:1fr;gap:18px}.spread figure{max-width:550px}header{gap:9px}nav{width:100%}.links,nav{column-gap:13px;font-size:1rem}footer span{width:100%}td,th{font-size:.95rem;padding:8px 6px 8px 0}h1.brand{font-size:1.56rem}h1{font-size:1.47rem}}
+@media print{html{font-size:11pt}body{width:auto;margin:0}header nav,footer,.links{display:none}section,table,figure{break-inside:avoid}a,a:visited{color:#111}}
+</style>
+</head>
+<body class="checks">
+<header><a class="brand" href="/">Adam Lund Hedegaard</a><nav aria-label="Work"><a href="/thesis/">Thesis</a><a href="/ai/">AI &amp; ML</a><a href="/research/">Research</a><a href="/business/">Business</a></nav></header>
+<main class="essay">
+<p class="meta">University of Copenhagen · Python</p>
+<h1>Two ways a value can be missing</h1>
+<p>In my TCR–epitope course project, a missing value could reach the code as <code>None</code> or as an empty string. I wanted the next step to see the same thing in both cases.</p>
+<table><thead><tr><th scope="col">Input</th><th scope="col">Expected</th><th scope="col">Test</th></tr></thead>
 <tbody><tr><td><code>None</code></td><td><code>None</code></td><td><code>test_none_input</code></td></tr>
 <tr><td><code>""</code></td><td><code>None</code></td><td><code>test_empty_string</code></td></tr></tbody></table>
-<div class="links"><a href="https://github.com/Kweiting-Tao/tcr-epitope-predict/blob/050c7fc302a62a6c204bc7d7923e912ec87c9d59/tests/test_cleaners.py#L19-L26">Read the two assertions ↗</a><a href="https://github.com/Kweiting-Tao/tcr-epitope-predict/actions/runs/50979756710">Inspect the CI run ↗</a></div></div>
-<h2>Why I kept both tests</h2>
-<p>Someone changing the input handling could remember to check for <code>None</code> and still let an empty string through. A single test for missing data would miss that distinction. With two tests, the failing name tells the next developer which input to look at.</p>
-<section><h2>What ran when I changed the code</h2>
-<p>After the assessed coursework I packaged the analysis as a Python command-line tool. I added tests and a GitHub Actions workflow so that someone reviewing a change could see what had been checked.</p>
+<div class="links"><a href="https://github.com/Kweiting-Tao/tcr-epitope-predict/blob/050c7fc302a62a6c204bc7d7923e912ec87c9d59/tests/test_cleaners.py#L19-L26">Read both tests</a><a href="https://github.com/Kweiting-Tao/tcr-epitope-predict">Project repository</a></div>
+<section><h2>Why I kept both tests</h2>
+<p>Someone changing the code could remember to check for <code>None</code> and still let an empty string through. With two tests, the failing name tells the next developer which input to look at.</p></section>
+<section><h2>What else I checked</h2>
+<p>After the course, I packaged the analysis as a Python command-line tool. I added tests and a GitHub Actions workflow so anyone reviewing a change could see what passed.</p>
 <p>The <a href="https://github.com/Kweiting-Tao/tcr-epitope-predict/actions/runs/50979756710">22 December 2026 run</a> passed its code quality checks and unit tests. It also built and tested a Docker image and ran the workflow with stub tasks.</p>
-<p>Those checks tell me about the software. To find out whether the model would work on unfamiliar examples, I ran a <a href="/auc/">separate evaluation</a>.</p></section>
-<p class="byline">This example comes from my TCR–epitope coursework and its later software extension at the University of Copenhagen. <a href="https://github.com/Kweiting-Tao/tcr-epitope-predict">Project repository</a></p>
-</main><footer><span>Adam Lund Hedegaard · Copenhagen</span><a href="https://github.com/Kweiting-Tao">GitHub</a><a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></footer></body></html>
+<p>To find out how the model would perform on unfamiliar examples, I ran a <a href="/auc/">separate evaluation</a>.</p></section>
+</main>
+<footer><span>Adam Lund Hedegaard · Copenhagen, Denmark</span><a href="https://github.com/Kweiting-Tao">GitHub</a><a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></footer>
+</body>
+</html>

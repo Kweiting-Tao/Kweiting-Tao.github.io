@@ -1,20 +1,80 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<title>Adam Lund Hedegaard · Copenhagen</title><link rel="canonical" href="https://kweiting-tao.github.io/"><meta name="description" content="Copenhagen. Selected work in Python, machine learning, R&amp;D reporting and bioinformatics."><meta property="og:title" content="Adam Lund Hedegaard · Copenhagen"><meta property="og:description" content="Copenhagen. Selected work in Python, machine learning, R&amp;D reporting and bioinformatics."><meta property="og:url" content="https://kweiting-tao.github.io/">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Adam Lund Hedegaard · Copenhagen</title>
+<link rel="canonical" href="https://kweiting-tao.github.io/">
+<meta name="description" content="Bioinformatics and machine learning in Copenhagen. My MSc thesis at DTU Health Tech, Python projects and work in R&amp;D reporting.">
+<meta property="og:title" content="Adam Lund Hedegaard · Copenhagen">
+<meta property="og:description" content="Bioinformatics and machine learning in Copenhagen. My MSc thesis at DTU Health Tech, Python projects and work in R&amp;D reporting.">
+<meta property="og:url" content="https://kweiting-tao.github.io/">
+<meta property="og:image" content="https://kweiting-tao.github.io/thesis/ranking.png">
 <style>
-*{box-sizing:border-box}html{background:#fcfbf7;color:#182a2c;--teal:#165849;--gray:#536564;--line:#cbd5cf;--rust:#9c401e;font:17px/1.6 system-ui,-apple-system,sans-serif}
-body{width:min(90%,880px);margin:auto}a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--rust)}header,footer,.links,nav{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-weight:550;font-size:.88rem}header,footer{justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0}header a{text-decoration:none}.identity{font:1.2rem Georgia,serif;color:#172e2d}
-footer{border:0;border-top:1px solid var(--line);margin-top:50px;color:var(--gray);font-size:.84rem}main{padding-top:clamp(35px,6.6vw,65px)}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(2.4rem,5.7vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}h1{max-width:22ch}h2{font-size:clamp(1.6rem,3vw,2rem);line-height:1.2}h3{font-size:1.5rem;line-height:1.25}p{max-width:66ch;margin-top:1em}.lede{font-size:1.16rem;line-height:1.5;max-width:63ch;color:#37534e}.k,dt,th,.cap{font:600 .74rem/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--rust);margin-bottom:14px}.links{margin:20px 0}.links a{display:inline-block}article,section{margin-top:36px;border-top:1px solid var(--line);padding-top:24px;scroll-margin:20px}.box{background:#e8f0ea;padding:clamp(18px,4vw,32px);border:0;margin:30px 0}.box p{margin-top:.7rem}.box a{font-weight:550}table{border-collapse:collapse;width:100%;margin:16px 0 0}td,th{text-align:left;padding:13px 10px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{padding-right:0}td{font-size:.96rem}td:first-child{width:26%}code{font: .91em ui-monospace,Menlo,monospace}small{display:block;color:var(--gray);margin-top:15px;font-size:.85rem;line-height:1.55}.visual{border-top:0;background:#163c39;color:white;padding:clamp(18px,4vw,32px);margin:32px 0}.visual .cap,.visual b{color:#ffdc95}.visual small{color:#d7e5df}.bar{position:relative;background:linear-gradient(transparent 46%,#829e97 46% 52%,transparent 52%);height:18px;margin:6px 0 18px}.bar:before{content:'';position:absolute;left:50%;height:100%;border-left:1px dashed #d1e5e0}.bar span{display:block;position:absolute;top:4px;height:10px;border-radius:20px;background:#ffdc95;min-width:9px;transform:translateX(-50%)}.result{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.result b{white-space:nowrap;font:normal 1.4rem Georgia,serif}.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}.split section{padding:20px 0}.split p{font-size:.94rem}.split a{color:inherit}.split h2{font-size:1.68rem}.byline{font-size:.86rem;color:var(--gray)}:target{border-top:2px solid var(--teal)}.quote{font:1.45rem/1.4 Georgia,serif;color:var(--teal)}nav a[aria-current]{text-decoration:underline}
-@media(max-width:650px){html{font-size:16px}.split{display:block}header,footer{padding:16px 0}nav{width:100%;justify-content:space-between;gap:7px}.result b{font-size:1.15rem}td,th{font-size:.83rem}td:first-child{width:30%}td{overflow-wrap:anywhere}h1{font-size:2.55rem}}
-@media print{body{width:100%}html{font-size:12px}nav{display:none}.visual{print-color-adjust:exact;-webkit-print-color-adjust:exact}section,article,.visual{break-inside:avoid}main{padding-top:20px}}
-
-.projectlead{margin:30px 0 0;padding:24px 0;display:grid;grid-template-columns:1.04fr 1fr;gap:26px;align-items:center;border-block:1px solid var(--line)}
-.projectlead img{display:block;width:100%;height:auto}.projectlead .chart{display:block;background:white;padding:12px;border:1px solid var(--line)}
-.projectlead h2{font-size:clamp(1.7rem,3.8vw,2.1rem)}.projectlead p{margin-top:12px;font-size:1rem}
-.projectlead .links{margin:15px 0 0}.projectlead+.split section{margin-top:0;border-top:0}.projectlead .k{font-size:.77rem}
-@media (max-width:670px){.projectlead{grid-template-columns:1fr;gap:16px}.projectlead+.split section+section{border-top:1px solid var(--line)}}
-</style></head>
-<body><header><a class="identity" href="/">Adam Lund Hedegaard</a><nav aria-label="Work"><a href="/ai/" >AI &amp; ML</a><a href="/business/" >Business analytics</a><a href="/research/" >Research</a></nav></header>
-<main><div class="k">Copenhagen, Denmark</div><h1>Adam Lund Hedegaard</h1>
-<p class="lede">I studied biology in Shanghai and moved to Copenhagen for an MSc in bioinformatics. At DTU Health Tech I built and tested machine learning models. Before that, I worked on weekly R&amp;D portfolio reviews at Boehringer Ingelheim.</p><section class="projectlead"><div><div class="k">MSc thesis &nbsp; / &nbsp; DTU Health Tech</div><h2><a href="/thesis/">Which candidate came first?</a></h2><p>Across 2,905 six-way tests, I improved top-1 accuracy from 38.00% to 42.27%. I also checked where the gain held up and when I’d keep the simpler model.</p><div class="links"><a href="/thesis/">See the original figures</a><a href="/thesis/#tools">How I used AI tools</a></div></div><a class="chart" href="/thesis/" aria-label="Read the thesis results"><img src="/thesis/ranking.png" alt="The ranking chart from my thesis compares top-1 accuracy and ranking AUC." width="1558" height="870"></a></section><div class="split"><section><h2><a href="/checks/">Testing a Python package ↗</a></h2><p>Two tests for missing data, a Docker build and the exact GitHub Actions run that checked the package.</p></section><section><h2><a href="/auc/">Evaluating a model on a second data source ↗</a></h2><p>I got an ROC-AUC of about 0.94 on a random split. Scores on a separate set of 986 pairs were close to chance.</p></section><section><h2><a href="/business/">Portfolio reporting at Boehringer Ingelheim ↗</a></h2><p>How I checked a project milestone before describing it as delayed in the weekly briefing.</p></section><section><h2><a href="/research/">Research at DTU Health Tech and Panum ↗</a></h2><p>Tracing missing records, checking a workflow migration and handing over an analysis to colleagues.</p></section></div><section><h2>Background</h2><p>I completed my BSc in Biological Sciences at Fudan University in June 2023. I submitted my MSc thesis at the University of Copenhagen in December 2026 and expect to defend it in January 2027.</p><p>I work in English and speak conversational Danish (B1). Mandarin and Shanghainese are my native languages.</p></section>
-</main><footer><span>Adam Lund Hedegaard · Copenhagen</span><a href="https://github.com/Kweiting-Tao">GitHub</a><a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></footer></body></html>
+html{font:18px/1.4 "Times New Roman",Times,serif;background:white;color:#101010}
+body{width:min(94%,900px);margin:18px 0 30px clamp(14px,4vw,60px)}
+a{color:#0000b5;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+a:visited{color:#551a8b}a:hover{color:#a40000}a:focus-visible{outline:2px solid;outline-offset:3px}
+header,footer,.links,nav{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #838383;padding:3px 0 10px}
+header{justify-content:space-between}
+footer{border:0;border-top:1px solid #838383;margin-top:24px;padding-top:12px;font-size:.95rem}
+footer span{margin-right:auto}.brand{font-size:1.28rem;font-weight:bold}
+h1.brand{font-size:1.85rem}h1.brand a{color:#111;text-decoration:none}
+[aria-current=page]{font-weight:bold}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+main{padding-top:18px}
+h1,h2,h3{font-size:1.7rem;line-height:1.14}h2{font-size:1.28rem}h3{font-size:1.12rem}
+p{margin-top:10px;max-width:79ch}
+.meta,figcaption,.note,caption{font-size:.92rem;line-height:1.36;color:#323232}
+.meta{margin:0 0 5px;font-style:italic}
+.lead{margin-top:9px}.home .lead{margin-top:0}
+.links{margin-top:12px}
+figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:8px}
+figure a:focus-visible{display:block}
+.spread{display:grid;grid-template-columns:45fr 55fr;align-items:start;gap:28px}
+.spread figure{align-self:center}
+.break,.chapter{border-top:1px solid #aaa;margin-top:20px;padding-top:17px}
+.works{margin:12px 0 0;padding:0 0 0 23px}
+.works li{margin:0 0 8px;padding:0 0 0 2px}
+.essay{max-width:760px}
+.essay section{margin-top:22px}
+section[id]{scroll-margin-top:14px}
+.smallprint{border-top:1px solid #aaa;margin-top:20px;padding-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 0;line-height:1.34}
+th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #ccc}
+th:last-child,td:last-child{padding-right:0}thead th{border-color:#777}
+tbody th{font-weight:normal}caption{text-align:left}
+.score td{text-align:right;white-space:nowrap}.score thead th:last-child{text-align:right}
+.brief th:first-child{width:30%}
+code{font:.86em/1.4 Menlo,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:740px){body{width:auto;margin:12px 16px 25px}.spread{grid-template-columns:1fr;gap:18px}.spread figure{max-width:550px}header{gap:9px}nav{width:100%}.links,nav{column-gap:13px;font-size:1rem}footer span{width:100%}td,th{font-size:.95rem;padding:8px 6px 8px 0}h1.brand{font-size:1.56rem}h1{font-size:1.47rem}}
+@media print{html{font-size:11pt}body{width:auto;margin:0}header nav,footer,.links{display:none}section,table,figure{break-inside:avoid}a,a:visited{color:#111}}
+</style>
+</head>
+<body class="home">
+<header><h1 class="brand"><a href="/">Adam Lund Hedegaard</a></h1><nav aria-label="Work"><a href="/thesis/">Thesis</a><a href="/ai/">AI &amp; ML</a><a href="/research/">Research</a><a href="/business/">Business</a></nav></header>
+<main>
+<p class="lead">I studied biology in Shanghai and moved to Copenhagen for an MSc in bioinformatics at the University of Copenhagen. I use Python to check data and compare machine learning models.</p>
+<p><a href="https://github.com/Kweiting-Tao">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></p>
+<section class="spread break">
+<div><p class="meta">MSc thesis at DTU Health Tech · December 2026</p>
+<h2>Which candidate came first?</h2>
+<p>I trained two XGBoost models to rank six T cell receptors at a time. Across 2,905 comparisons, adding structural information raised the share of cases where the labelled candidate came first from 38.00% to 42.27%.</p>
+<div class="links"><a href="/thesis/">Thesis results</a><a href="/thesis/Adam_Lund_Hedegaard_Thesis_Results.pdf">One-page PDF</a><a href="/thesis/#tools">How I used AI tools</a></div></div>
+<figure><a href="/thesis/"><img width="1558" height="870" src="/thesis/ranking.png" alt="Read my thesis results. Top-1 accuracy rose from 38.00% to 42.27% and within-task ranking AUC rose from 0.6530 to 0.6919."></a></figure>
+</section>
+<section class="break"><h2>Projects and notes</h2>
+<ul class="works" aria-label="Other projects">
+<li><a href="/research/">Tracing 240 missing records</a>. A check on my thesis data at DTU Health Tech.</li>
+<li><a href="/auc/">Testing on a second data source</a>. A follow-up to my machine learning coursework at KU.</li>
+<li><a href="/checks/">Two tests for missing values</a>. My Python package and the GitHub Actions run.</li>
+<li><a href="/business/">The weekly R&amp;D briefing</a>. How I checked project milestones at Boehringer Ingelheim.</li>
+</ul></section>
+<p class="note">I completed my BSc at Fudan University in 2023. I submitted my MSc thesis in December 2026 and expect to defend it in January 2027.</p>
+</main>
+<footer><span>Adam Lund Hedegaard · Copenhagen, Denmark</span><a href="https://github.com/Kweiting-Tao">GitHub</a><a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></footer>
+</body>
+</html>
