@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Which candidate came first? · Adam Lund Hedegaard</title>
+<meta name="description" content="My MSc thesis at DTU Health Tech. How I compared two ranking models, worked with AI coding tools and checked 41,480 files against the original analysis.">
+<link rel="canonical" href="https://kweiting-tao.github.io/thesis/">
+<meta property="og:title" content="Which candidate came first? · Adam Lund Hedegaard">
+<meta property="og:image" content="https://kweiting-tao.github.io/thesis/ranking.png">
+<meta property="og:description" content="Two original thesis figures and what I learned from checking my own models.">
+<style>
+*{box-sizing:border-box}html{--ink:#172e2d;--teal:#075d52;--mid:#425b5a;--red:#953b22;--line:#c3d1ca;color:var(--ink);background:#fcfbf7;font:17px/1.57 system-ui,-apple-system,sans-serif}
+body,figure,h1,h2,h3,p{margin:0}body{width:min(90%,1120px);margin:auto}header,footer,nav,.sides,.legend{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:.89rem;font-weight:550;padding:24px 0;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--red)}header a{text-decoration:none}
+.identity{font:1.2rem Georgia,serif;color:var(--ink)}.k{font:600 .79rem/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--red)}
+h1,h2,h3{font:normal clamp(2.6rem,5.1vw,4.2rem)/1.04 Georgia,serif;letter-spacing:-.043em;text-wrap:balance}
+h1{margin-top:16px;max-width:15ch}h2{font-size:clamp(2rem,3.8vw,2.85rem);line-height:1.09;margin-top:12px}h3{font-size:1.55rem;letter-spacing:-.025em;line-height:1.18}
+.hero,.study,.two,.notes{display:grid;align-items:center;grid-template-columns:0.91fr 1.09fr;gap:clamp(25px,4.1vw,54px);padding:clamp(32px,5vw,64px) 0}
+p{margin-top:.95em;max-width:68ch}.lead{font-size:1.09rem;line-height:1.54}.sides{font-weight:550;font-size:.92rem;margin-top:21px}
+img{display:block;width:100%;height:auto}.frame{display:block;background:white;padding:3%;border:1px solid var(--line)}.frame:hover{border-color:var(--teal)}
+figcaption,.note,footer{color:var(--mid);font-size:.87rem;line-height:1.5}figcaption{margin-top:12px}
+strong{font-weight:660}.barline{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:16px;margin:0;padding:24px 0;border-block:1px solid var(--line)}
+.barline div{padding:0 12px}.barline div+div{border-left:1px solid var(--line);padding-left:clamp(14px,3vw,48px)}
+dt{font-size:.88rem;color:var(--mid)}dd{margin:5px 0;font:normal clamp(1.9rem,3.4vw,2.75rem)/1.1 Georgia,serif;color:var(--teal)}
+.two{grid-template-columns:1fr 1fr;align-items:start}.block{padding:clamp(24px,4vw,49px);background:#153e39;color:#fff}.block .k{color:#b4e2d1}
+.block strong{color:#ffe1a3}.block .two{padding:22px 0 0}.two p:first-child{margin:0}
+.study{border-bottom:1px solid var(--line);align-items:start}.study figure{align-self:center}.study p,.two p{font-size:1rem}
+.notes{grid-template-columns:1fr 2fr;align-items:start;padding:32px 0}.notes p{font-size:.9rem;margin:0;color:var(--mid)}.notes p+p{margin-top:12px}footer{border-block:1px solid var(--line);border-bottom:0}
+@media(max-width:850px){.hero,.study,.two,.notes{grid-template-columns:1fr;gap:22px}.hero h1{max-width:22ch}.study img{max-width:620px;margin:auto}.two p{max-width:none}.notes{gap:12px}.two{gap:15px}.hero,.study{padding:32px 0}.barline{gap:6px}.barline div{padding:0}header{gap:10px}nav{gap:12px}}
+@media(max-width:600px){html{font-size:16px}nav{width:100%;justify-content:space-between}header,footer{padding:16px 0}.barline{display:block;padding:15px 0}.barline div,.barline div+div{display:flex;align-items:center;justify-content:space-between;border:none;padding:0;gap:8px}dd{font-size:1.7rem}.block{margin:0 -5.55%;padding:28px 5.55%}.sides{gap:12px 18px}.frame{padding:1.5%}.identity{font-size:1.25rem}}
+@media print{html{font-size:12px}header nav,.sides,footer{display:none}.block,.study,figure,.barline{break-inside:avoid}.block{background:white;color:var(--ink);padding:8px 0}.block strong,.block .k{color:var(--ink)}}
+</style></head>
+<body>
+<header><a class="identity" href="/">Adam Lund Hedegaard</a><nav aria-label="Work"><a href="/ai/">AI &amp; ML</a><a href="/business/">Business analytics</a><a href="/research/">Research</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="k">MSc thesis &nbsp; / &nbsp; DTU Health Tech &nbsp; / &nbsp; 2026</div>
+<h1>Which candidate came first?</h1>
+<p class="lead">My model had six choices. One had a positive label in the dataset. Across 2,905 tests, adding structural information helped it put that candidate first more often, from <strong>38.00% to 42.27%</strong>.</p>
+<p>The question I kept coming back to was what I could tell someone who planned to act on the first result.</p>
+<div class="sides"><a href="Adam_Lund_Hedegaard_Thesis_Results.pdf">One-page PDF</a><a href="#tools">How I used AI tools</a></div>
+</div>
+<figure><a class="frame" href="ranking.png" aria-label="Open full-size thesis ranking chart"><img src="ranking.png" width="1558" height="870" alt="Top-1 accuracy was 42.27% for Full66 and 38.00% for Confidence19. Within-task ranking AUC was 0.6919 and 0.6530 respectively."></a>
+<figcaption>Original chart from my thesis, p. 13. The first two bars in each panel compare my XGBoost models. The whiskers show 95% bootstrap intervals. <a href="ranking.png">Full size</a></figcaption></figure>
+</div>
+<dl class="barline"><div><dt>Confidence scores alone</dt><dd>38.00%</dd></div><div><dt>With structural information</dt><dd>42.27%</dd></div><div><dt>Gain in top-1 accuracy</dt><dd>4.27 <span style="font-size:.54em">percentage points</span></dd></div></dl>
+<section class="two" id="ranking">
+<div><h3>What I compared</h3><p>For my bioinformatics MSc at the University of Copenhagen, I studied how to rank T cell receptors. I compared the models on the same six-way tasks using five-fold cross-validation. I kept each receptor pair in a single fold.</p>
+<p>The left panel counts a win only when the labelled candidate beats all five alternatives. The right panel gives credit for each alternative it beats, with half credit for ties.</p></div>
+<div><h3>What I would recommend</h3><p>I’d use the ranking to put promising cases at the front of a review queue. I’d be careful about predicting how often the first choice would succeed.</p>
+<p>When I checked a smaller set with experimental results, the models distinguished confirmed from rejected labels about equally well. That distinction changed how I described the gain in my thesis.</p></div>
+</section>
+<section class="block" id="tools">
+<div class="k">Working with Codex and Claude Code</div>
+<h2>How I learned to check what I built</h2>
+<div class="two"><div><p>AI tools helped me pick up unfamiliar code and debug Python faster. As I moved the analysis into a 27-stage Snakemake workflow on a Linux cluster, I wanted a concrete way to tell whether I’d changed the results.</p>
+<p>I ran the new workflow and compared its outputs with the original scripts. Across <strong>41,480 file comparisons</strong>, all 155,074,695 numerical values matched.</p></div>
+<div><p>Both versions could still agree on the same mistake. One thing I checked separately was why I started with 17,670 records and ended up with 17,430.</p>
+<p>I traced the 240 exclusions back to a rule that required complete groups of six. That gave me an explanation I could take back to the team.</p></div></div>
+</section>
+<section class="study" id="selection"><div>
+<div class="k">A separate evaluation &nbsp; / &nbsp; Appendix F</div>
+<h2>Was a better prediction already there?</h2>
+<p>I also compared 1,900 AlphaFold 3 predictions with experimental structures. Each of the 38 cases had 50 predictions to choose from.</p>
+<p>For 7RM4, AlphaFold’s top choice scored 0.073. Looking back with the reference in hand, I could see a much closer match at 0.670. For 7L1D, the top choice was already the closest match.</p>
+<p>Could a model I trained pick better predictions in advance? Its average score was 0.6330, compared with 0.6458 for AlphaFold’s confidence rule. I found no clear gain, so I’d keep the existing rule.</p>
+<p class="note">I treated this as exploratory because I’d seen the cases during development.</p></div>
+<figure><a class="frame" href="selection.png" aria-label="Open full-size comparison of two structures"><img src="selection.png" width="1575" height="1002" loading="lazy" alt="Experimental reference, AlphaFold selection and best available prediction in hindsight for 7RM4 and 7L1D. Both choices for 7L1D scored 0.847."></a>
+<figcaption>Original illustration from my thesis, p. 35. A higher DockQ means a closer structural match. “Sampled oracle” is the best available choice identified afterwards using the reference. <a href="selection.png">Full size</a></figcaption></figure>
+</section>
+<div class="notes"><div class="k">My role and sources</div><div>
+<p>I designed the comparisons, checked the source records and interpreted the results. The DTU group provided the labels, grouping rules, AlphaFold 3 predictions and two reference scores. I used AI tools to help with coding, analysis, figures and writing.</p>
+<p>University of Copenhagen, MSc in Bioinformatics, submitted December 2026. Results on pp. 2 and 13, reproducibility and AI use on pp. 30–31, structure comparison on pp. 32–35. <a href="Adam_Lund_Hedegaard_Thesis_Results.pdf">Read the one-page summary</a>.</p></div></div>
+</main>
+<footer><span>Adam Lund Hedegaard · Copenhagen</span><a href="https://github.com/Kweiting-Tao">GitHub</a><a href="https://www.linkedin.com/in/kweiting-tao/">LinkedIn</a></footer>
+</body></html>
